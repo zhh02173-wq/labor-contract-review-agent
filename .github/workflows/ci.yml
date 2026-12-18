@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run python -m unittest discover -s tests -v
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t labor-contract .
+
+      - name: Start container
+        run: docker run -d --name app -p 8000:8000 labor-contract
+
+      - name: Smoke test container
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ -o /tmp/index.html; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/ -o /tmp/index.html
+          test -s /tmp/index.html
+          curl -fsS -X POST http://127.0.0.1:8000/api/review -F "text=" | grep -q "error"
+
+      - name: Show container logs
+        if: always()
+        run: docker logs app
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f app

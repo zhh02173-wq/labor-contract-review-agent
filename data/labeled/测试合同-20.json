@@ -1,0 +1,28 @@
+{
+  "file": "law/测试合同-20-综合问题.txt",
+  "terms": {
+    "contract_type": "固定期限",
+    "duration_months": 12,
+    "probation_months": 3,
+    "probation_count": 1,
+    "monthly_salary": 8000,
+    "probation_salary": 5000,
+    "work_location": null,
+    "non_compete_months": 36,
+    "non_compete_fee": null,
+    "daily_hours": null,
+    "weekly_hours": null,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": 20000,
+    "penalty_reason": "其他"
+  },
+  "risks": [
+    {"rule_id": "probation_over_limit", "article": "第十九条", "article_no": 19, "query": "本合同约定试用期三个月"},
+    {"rule_id": "probation_salary_too_low", "article": "第二十条", "article_no": 20, "query": "试用期工资为每月人民币5000元"},
+    {"rule_id": "non_compete_over_2y", "article": "第二十四条", "article_no": 24, "query": "乙方离职后三年内不得在与甲方有竞争关系的单位任职"},
+    {"rule_id": "non_compete_no_fee", "article": "第二十三条", "article_no": 23, "query": "甲方无需就此向乙方支付经济补偿"},
+    {"rule_id": "illegal_penalty", "article": "第二十五条", "article_no": 25, "query": "乙方在合同期内提前离职的应向甲方支付违约金人民币20000元"}
+  ],
+  "missing": ["work_location"]
+}

@@ -1,0 +1,22 @@
+{
+  "file": "law/测试合同-04-无固定期限.txt",
+  "terms": {
+    "contract_type": "无固定期限",
+    "duration_months": null,
+    "probation_months": 6,
+    "probation_count": 1,
+    "monthly_salary": 10000,
+    "probation_salary": 10000,
+    "work_location": "杭州市西湖区",
+    "non_compete_months": null,
+    "non_compete_fee": null,
+    "daily_hours": 8,
+    "weekly_hours": 40,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": null,
+    "penalty_reason": null
+  },
+  "risks": [],
+  "missing": []
+}

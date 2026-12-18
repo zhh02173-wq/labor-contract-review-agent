@@ -1,0 +1,22 @@
+{
+  "file": "law/测试合同-11-竞业合规.txt",
+  "terms": {
+    "contract_type": "固定期限",
+    "duration_months": 24,
+    "probation_months": 0,
+    "probation_count": 0,
+    "monthly_salary": 15000,
+    "probation_salary": null,
+    "work_location": "杭州市西湖区",
+    "non_compete_months": 24,
+    "non_compete_fee": 3000,
+    "daily_hours": null,
+    "weekly_hours": null,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": null,
+    "penalty_reason": null
+  },
+  "risks": [],
+  "missing": []
+}

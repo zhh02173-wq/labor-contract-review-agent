@@ -1,0 +1,31 @@
+{
+  "file": "law/测试合同-02.txt",
+  "terms": {
+    "contract_type": "固定期限",
+    "duration_months": 24,
+    "probation_months": 3,
+    "probation_count": 1,
+    "monthly_salary": 10000,
+    "probation_salary": 10000,
+    "work_location": null,
+    "non_compete_months": null,
+    "non_compete_fee": null,
+    "daily_hours": null,
+    "weekly_hours": null,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": null,
+    "penalty_reason": null
+  },
+  "risks": [
+    {"rule_id": "probation_over_limit", "article": "第十九条", "article_no": 19, "query": "本合同约定试用期三个月"}
+  ],
+  "qualitative_risks": [
+    {"clause": "第二条", "article": "第三十五条", "article_no": 35, "query": "甲方有权根据经营需要单方调整乙方的工作岗位、工作地点及薪资待遇"},
+    {"clause": "第三条", "article": "第三十八条", "article_no": 38, "query": "乙方自愿放弃参加社会保险，甲方每月以现金形式补贴500元"},
+    {"clause": "第四条", "article": "第二十六条", "article_no": 26, "query": "乙方自愿放弃法定带薪年休假，并同意在职期间不主张任何加班费"},
+    {"clause": "第八条", "article": "第四十六条", "article_no": 46, "query": "本合同期满即行终止，甲方无需向乙方支付任何经济补偿"},
+    {"clause": "第九条", "article": "第七十七条", "article_no": 77, "query": "乙方同意不就本合同任何事项向劳动争议仲裁委员会申请仲裁"}
+  ],
+  "missing": ["work_location"]
+}

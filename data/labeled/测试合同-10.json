@@ -1,0 +1,24 @@
+{
+  "file": "law/测试合同-10-非全日制超时.txt",
+  "terms": {
+    "contract_type": "非全日制",
+    "duration_months": 11,
+    "probation_months": 0,
+    "probation_count": 0,
+    "monthly_salary": null,
+    "probation_salary": null,
+    "work_location": "杭州市余杭区",
+    "non_compete_months": null,
+    "non_compete_fee": null,
+    "daily_hours": 5,
+    "weekly_hours": 30,
+    "pay_cycle_days": 15,
+    "is_temp_position": null,
+    "penalty_amount": null,
+    "penalty_reason": null
+  },
+  "risks": [
+    {"rule_id": "part_time_over_hours", "article": "第六十八条", "article_no": 68, "query": "乙方每日工作5小时，每周累计工作30小时"}
+  ],
+  "missing": ["monthly_salary"]
+}

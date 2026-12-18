@@ -1,0 +1,24 @@
+{
+  "file": "law/测试合同-15-派遣不足二年.txt",
+  "terms": {
+    "contract_type": "劳务派遣",
+    "duration_months": 12,
+    "probation_months": 1,
+    "probation_count": 1,
+    "monthly_salary": 5000,
+    "probation_salary": 5000,
+    "work_location": "杭州市上城区",
+    "non_compete_months": null,
+    "non_compete_fee": null,
+    "daily_hours": null,
+    "weekly_hours": null,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": null,
+    "penalty_reason": null
+  },
+  "risks": [
+    {"rule_id": "dispatch_term_under_2y", "article": "第五十八条", "article_no": 58, "query": "劳务派遣单位与被派遣劳动者订立一年期限劳动合同"}
+  ],
+  "missing": []
+}

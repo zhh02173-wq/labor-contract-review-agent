@@ -1,0 +1,25 @@
+{
+  "file": "law/测试合同-14-服务期违约金超标.txt",
+  "terms": {
+    "contract_type": "固定期限",
+    "duration_months": 36,
+    "probation_months": 3,
+    "probation_count": 1,
+    "monthly_salary": 10000,
+    "probation_salary": 9000,
+    "work_location": "杭州市西湖区",
+    "non_compete_months": null,
+    "non_compete_fee": null,
+    "daily_hours": null,
+    "weekly_hours": null,
+    "pay_cycle_days": null,
+    "is_temp_position": null,
+    "penalty_amount": 10000,
+    "penalty_reason": "服务期",
+    "training_cost": 5000
+  },
+  "risks": [
+    {"rule_id": "service_penalty_over_training", "article": "第二十二条", "article_no": 22, "query": "乙方违反服务期约定的应向甲方支付违约金人民币10000元"}
+  ],
+  "missing": []
+}

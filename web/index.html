@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>劳动合同审查</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #17202e;
+    --muted: #6b7280;
+    --line: #e3e7f0;
+    --accent: #2f6fed;
+    --accent-deep: #1d4ed8;
+    --high: #d92d20;
+    --high-bg: #fee4e2;
+    --mid: #b54708;
+    --mid-bg: #fef0c7;
+    --low: #067647;
+    --low-bg: #dcfae6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1000px 400px at 50% -120px, #dbe6ff 0%, transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+  header { margin-bottom: 24px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: .08em;
+    color: var(--accent-deep); background: #e4ecff;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .card-title { font-weight: 650; font-size: 15px; margin-bottom: 12px; }
+  textarea {
+    width: 100%; min-height: 230px; border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px; font: inherit; font-size: 14px;
+    resize: vertical; outline: none; background: #fbfcfe; color: var(--ink);
+  }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #dbe6ff; }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .file-label {
+    font-size: 13px; color: var(--accent-deep); cursor: pointer;
+    border: 1px dashed #b9c7e6; padding: 8px 14px; border-radius: 8px; background: #f7faff;
+  }
+  .file-label:hover { background: #eef4ff; }
+  #file { display: none; }
+  button {
+    background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+    color: #fff; border: 0; padding: 10px 22px; border-radius: 9px;
+    font-size: 15px; font-weight: 600; cursor: pointer; margin-left: auto;
+  }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  button.secondary { background: #fff; color: var(--accent-deep); border: 1px solid #c7d5f2; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .empty { color: var(--muted); text-align: center; padding: 26px; font-size: 14px; }
+  .result-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .count { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .risk {
+    border-left: 4px solid var(--line); padding: 14px 16px;
+    border-radius: 10px; margin-bottom: 12px; background: #fafbfd;
+  }
+  .risk.high { border-left-color: var(--high); }
+  .risk.mid { border-left-color: var(--mid); }
+  .risk.low { border-left-color: var(--low); }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    padding: 2px 9px; border-radius: 999px; margin-right: 8px;
+  }
+  .badge.high { background: var(--high-bg); color: var(--high); }
+  .badge.mid { background: var(--mid-bg); color: var(--mid); }
+  .badge.low { background: var(--low-bg); color: var(--low); }
+  .article { font-weight: 650; }
+  .source { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .label { color: var(--muted); font-size: 12px; margin-top: 10px; letter-spacing: .02em; }
+  .quote {
+    background: #f2f4f8; border-radius: 8px; padding: 8px 11px;
+    font-size: 13px; margin-top: 4px; white-space: pre-wrap;
+  }
+  .note { color: var(--muted); font-size: 13px; }
+  details.refs { margin-top: 8px; }
+  details.refs summary {
+    cursor: pointer; color: var(--accent-deep); font-size: 13px;
+    user-select: none; outline: none;
+  }
+  .ref { margin-top: 8px; }
+  .ref-title { font-weight: 600; font-size: 13px; }
+  .disclaimer { color: var(--muted); font-size: 12px; margin-top: 26px; }
+  /* 等待状态 */
+  #loading { display: none; align-items: center; gap: 14px; }
+  .spinner {
+    width: 22px; height: 22px; flex: none; border-radius: 50%;
+    border: 3px solid #dbe6ff; border-top-color: var(--accent);
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loading-text { font-weight: 600; font-size: 14px; }
+  #loading-sub { color: var(--muted); font-size: 12px; }
+  /* 补充信息表单 */
+  .form-grid { display: grid; gap: 12px; margin-top: 12px; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  .field input {
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+    font: inherit; font-size: 14px; color: var(--ink); background: #fbfcfe; outline: none;
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #dbe6ff; }
+  .actions button { margin-left: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">OFFLINE · LOCAL MODEL</span>
+    <h1>劳动合同审查</h1>
+    <div class="sub">粘贴合同文本或上传 .txt，输出风险清单：原文片段 / 违反条款 / 风险等级 / 修改建议</div>
+  </header>
+
+  <div class="card">
+    <div class="card-title">合同内容</div>
+    <textarea id="text" placeholder="把劳动合同全文粘贴到这里，或点击下方上传 .txt 文件"></textarea>
+    <div class="row">
+      <label class="file-label" for="file">选择 .txt 文件</label>
+      <input type="file" id="file" accept=".txt,text/plain">
+      <span class="hint" id="status"></span>
+      <button id="submit">开始审查</button>
+    </div>
+  </div>
+
+  <div class="card" id="loading">
+    <div class="spinner"></div>
+    <div>
+      <div id="loading-text">正在审查，预计 1–3 分钟…</div>
+      <div id="loading-sub">刚启动，正在准备</div>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="disclaimer">
+    本报告由系统自动生成，仅供参考，不构成法律意见。涉及法律判断请核对国家法律法规数据库，必要时咨询专业律师。
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+let timer = null;
+
+function showLoading(on) {
+  const box = $("#loading");
+  const btn = $("#submit");
+  box.style.display = on ? "flex" : "none";
+  btn.disabled = on;
+  btn.textContent = on ? "审查中…" : "开始审查";
+  if (on) {
+    const start = Date.now();
+    $("#loading-sub").textContent = "刚启动，正在准备";
+    timer = setInterval(() => {
+      $("#loading-sub").textContent = `已等待 ${Math.floor((Date.now() - start) / 1000)} 秒`;
+    }, 1000);
+  } else {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+
+$("#file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("#text").value = await f.text();
+  $("#status").textContent = "已读入：" + f.name;
+});
+
+$("#submit").addEventListener("click", () => runReview("", false));
+
+async function runReview(answersJson, skip) {
+  const text = $("#text").value.trim();
+  if (!text) { alert("请先粘贴合同文本或上传文件"); return; }
+
+  showLoading(true);
+  $("#result").innerHTML = "";
+
+  const fd = new FormData();
+  fd.append("text", text);
+  if (answersJson) fd.append("answers", answersJson);
+  if (skip) fd.append("skip", "1");
+
+  try {
+    const resp = await fetch("/api/review", { method: "POST", body: fd });
+    const data = await resp.json();
+    if (data.need_info) {
+      renderNeedInfo(data);
+    } else {
+      render(data);
+    }
+  } catch (err) {
+    $("#result").innerHTML = `<div class="card empty">请求失败：${escapeHtml(err)}</div>`;
+  } finally {
+    showLoading(false);
+  }
+}
+
+function renderNeedInfo(data) {
+  const labels = data.missing_labels || {};
+  const fields = data.missing_fields || [];
+  const html = [
+    `<div class="card"><div class="card-title">需要补充的信息</div>`,
+    `<div class="note">${escapeHtml(data.message || "请补充以下信息后继续审查")}</div>`,
+    `<div class="form-grid">`,
+  ];
+  fields.forEach(f => {
+    const label = labels[f] || f;
+    const type = f === "work_location" ? "text" : "number";
+    const placeholder = f === "duration_months" ? "按「月」填，例如 12"
+      : f === "monthly_salary" ? "按「元」填，例如 8000" : "请输入" + label;
+    html.push(`<label class="field"><span>${escapeHtml(label)}</span>
+      <input data-field="${escapeHtml(f)}" type="${type}" placeholder="${escapeHtml(placeholder)}"></label>`);
+  });
+  html.push(`</div>
+    <div class="row actions">
+      <button id="submit-answers">提交并继续审查</button>
+      <button id="skip-answers" class="secondary">跳过，直接审查</button>
+    </div></div>`);
+  $("#result").innerHTML = html.join("");
+
+  $("#submit-answers").addEventListener("click", () => {
+    const answers = {};
+    document.querySelectorAll("[data-field]").forEach(inp => {
+      if (inp.value.trim()) answers[inp.dataset.field] = inp.value.trim();
+    });
+    runReview(JSON.stringify(answers), false);
+  });
+  $("#skip-answers").addEventListener("click", () => runReview("", true));
+}
+
+function severityLabel(sev) {
+  return sev === "高" ? "高风险" : sev === "中" ? "中等风险" : sev === "低" ? "低风险" : "风险";
+}
+function severityClass(sev) {
+  return sev === "高" ? "high" : sev === "中" ? "mid" : "low";
+}
+
+function render(data) {
+  if (data.error) {
+    $("#result").innerHTML = `<div class="card empty">${escapeHtml(data.error)}</div>`;
+    return;
+  }
+  const html = [];
+  if (data.missing && data.missing.length) {
+    html.push(`<div class="card"><div class="card-title">必须补充的信息</div><div class="note">${escapeHtml(data.missing.join("、"))}</div></div>`);
+  }
+
+  const all = [];
+  (data.rule_hits || []).forEach(v => all.push({ ...v, source: "规则引擎" }));
+  (data.review_hits || []).forEach(i => all.push({
+    ...i.result, source: "模型审查", body: i.body, law_text: i.law_text, law_refs: i.law_refs,
+  }));
+
+  html.push(`<div class="card"><div class="result-head"><div class="card-title" style="margin:0">风险清单</div><span class="count">${all.length} 条</span></div>`);
+  if (!all.length) {
+    html.push(`<div class="empty">未发现风险</div>`);
+  }
+  all.forEach(v => {
+    const cls = severityClass(v.severity);
+    const evidence = v.evidence || v.body || "";
+    html.push(`
+      <div class="risk ${cls}">
+        <span class="badge ${cls}">${severityLabel(v.severity)}</span>
+        <span class="article">${escapeHtml(v.article || "未定位到条款")}</span>
+        <span class="source">${v.source}</span>
+        ${evidence ? `<div class="label">原文</div><div class="quote">${escapeHtml(evidence)}</div>` : ""}
+        ${v.expected ? `<div class="label">要求</div><div class="note">${escapeHtml(v.expected)}</div>` : ""}
+        ${v.law_text ? `<div class="label">法律依据</div><div class="quote">${escapeHtml(v.law_text)}</div>` : ""}
+        ${(v.law_refs && v.law_refs.length) ? `<details class="refs"><summary>引用条文（${v.law_refs.length} 条）</summary>${v.law_refs.map(r => `<div class="ref"><div class="ref-title">${escapeHtml(r.article)}</div><div class="quote">${escapeHtml(r.text)}</div></div>`).join("")}</details>` : ""}
+        ${v.reason ? `<div class="label">模型判断</div><div>${escapeHtml(v.reason)}</div>` : ""}
+        ${v.actual ? `<div class="label">实际</div><div class="note">${escapeHtml(v.actual)}</div>` : ""}
+        ${v.suggestion ? `<div class="label">建议</div><div>${escapeHtml(v.suggestion)}</div>` : ""}
+      </div>`);
+  });
+  html.push(`</div>`);
+
+  if (data.conflicts && data.conflicts.length) {
+    html.push(`<div class="card"><div class="card-title">结论冲突，待人工复核</div>`);
+    data.conflicts.forEach(c => {
+      html.push(`<div class="note">${escapeHtml(c.article)}：规则 ${escapeHtml((c.rule || []).join("/"))}，模型：${escapeHtml((c.review || []).join("；"))}</div>`);
+    });
+    html.push(`</div>`);
+  }
+
+  $("#result").innerHTML = html.join("");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+</script>
+</body>
+</html>
