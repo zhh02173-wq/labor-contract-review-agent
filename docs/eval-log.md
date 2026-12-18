@@ -177,4 +177,4 @@
   - 基础镜像 `python:3.11-slim` 与 `requires-python >=3.14` 冲突 → 改为 `python:3.14-slim`（未联网确认标签）
   - `.dockerignore` 排除了 `data/chroma` 但运行需要 → 移除排除；`.gitignore` 也移除 `data/chroma`，保证 clone 后可用
   - CMD 改为启动网页服务；`server.py` 支持 `HOST` / `PORT`
-- 状态：未实际构建验证。
+- 状态：2026-12-18 已在 GitHub Actions 验证，`test` 与 `docker` 两个 job 成功（镜像构建、容器启动、首页与空文本接口冒烟通过）。本机仍未安装 Docker。

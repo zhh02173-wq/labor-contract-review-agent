@@ -1,5 +1,7 @@
 # 劳动合同审查 Agent
 
+[![CI](https://github.com/zhh02173-wq/labor-contract-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/zhh02173-wq/labor-contract-review-agent/actions/workflows/ci.yml)
+
 上传一份劳动合同文本，输出风险清单：原文片段 / 违反条款 / 风险等级 / 修改建议。
 
 > 技术演示项目，不构成法律意见。
@@ -75,7 +77,7 @@ docker run --rm -p 8000:8000 labor-contract
 
 打开 <http://127.0.0.1:8000>。容器通过 `host.docker.internal` 访问宿主机 Ollama，模型不在镜像里。
 
-> 本机没装 Docker，Dockerfile 未实际构建验证。
+> GitHub Actions 已验证：镜像构建、容器启动、首页和接口冒烟测试通过。本机没有安装 Docker，所以本地没有跑过。
 
 ## 测试
 
